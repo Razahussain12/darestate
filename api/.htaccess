@@ -1,0 +1,14 @@
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+    Header set Content-Type "application/json"
+</IfModule>
+
+<FilesMatch "\.(php)$">
+    Require all granted
+</FilesMatch>
+
+<FilesMatch "\.(?!php$)[a-zA-Z0-9]+$">
+    Require all denied
+</FilesMatch> 

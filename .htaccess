@@ -1,0 +1,22 @@
+RewriteEngine On
+
+# Redirect all requests to public/ except admin and api
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/admin/
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteRule ^(.*)$ public/$1 [L]
+
+# Security rules
+<Files "*.sql">
+    Require all denied
+</Files>
+<Files "*.log">
+    Require all denied
+</Files>
+<Files "config.php">
+    Require all denied
+</Files>
+<Files "db.php">
+    Require all denied
+</Files>

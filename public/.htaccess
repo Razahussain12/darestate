@@ -1,0 +1,13 @@
+# Security: Deny access to sensitive files
+<Files "*.sql">
+    Require all denied
+</Files>
+<Files "*.log">
+    Require all denied
+</Files>
+<Files "config.php">
+    Require all denied
+</Files>
+<Files "db.php">
+    Require all denied
+</Files>
